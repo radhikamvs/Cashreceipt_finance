@@ -1,0 +1,138 @@
+<mvc:View controllerName="bcbsmn.com.cashreceiptfinance.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:semantic="sap.m.semantic"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table">
+    <semantic:SemanticPage id="dashboardpage" enableScrolling="true">
+        <!--    <fb:FilterBar id="fbFurtherChecks" reset="onReset" search="onSearch" clear="onClear" cancel="onCancel" showRestoreButton="true" showClearButton="true" showClearOnFB="true" useToolbar="true" showFilterConfiguration="false">
+            <fb:filterGroupItems>
+                <fb:FilterGroupItem id="fgidate" groupName="INTERNAL" name="date" label="Date" partOfCurrentVariant="true" visibleInFilterBar="true">
+                    <fb:control>
+                       <DateRangeSelection id="fcDate" displayFormat="MM/dd/yyyy"/>
+                    </fb:control>
+                </fb:FilterGroupItem>
+            </fb:filterGroupItems>
+        </fb:FilterBar> -->
+
+        <semantic:subHeader>
+
+            <OverflowToolbar id="oft">
+                <Label id="lbldate" text="Date"/>
+                <DateRangeSelection id="fcDate" displayFormat="MM/dd/yyyy" width="14rem"/>
+                <Label id="lblhist" text="Expanded History"/>
+                <CheckBox id="fcHistory" />
+                <Button id="bgo" text="Search" type="Emphasized" press="onSearch"/>
+                <Button id="bclear" text="Clear" type="Emphasized" press="onClear"/>
+                <ToolbarSpacer id="space"/>
+                <Button id="bclearfilter" icon="sap-icon://clear-filter" tooltip="Reset column filters" press="onClearFilters"/>
+                <Button id="bexcel" text="Excel Download" type="Emphasized" press="onDownload"/>
+            </OverflowToolbar>
+        </semantic:subHeader>
+        <semantic:content>
+            <OverflowToolbar id="of1t">
+                <Title id="tTabHeader" level="H3" text="My Dashboard"/>
+            </OverflowToolbar>
+            <t:Table id="table" rowHeight="45px" rows="{ path: '/CrnRequestSet' }" alternateRowColors="true" visibleRowCount="14" visibleRowCountMode="Interactive" selectionMode="None" ariaLabelledBy="title" enableBusyIndicator="true" busyIndicatorDelay="0">
+                <t:rowSettingsTemplate>
+                    <t:RowSettings id="rowsetting" highlight="{= ${Assignedamt} ==='' ? 'Warning' : null}" />
+                </t:rowSettingsTemplate>
+                <t:columns>
+                    <t:Column id="colCrn" tooltip="CRN/VDCK" filterProperty="Crn">
+                        <Label id="lbltask" text="CRN/VDCK" />
+                        <t:template>
+                            <!--  <Text id="txtCrn" text="{Crn}"/> -->
+                            <Link id ="linkCrn" text="{Crn}" press="onDisplayCrn" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colDaysaged" tooltip="Days Aging" filterProperty="Daysaged">
+                        <Label id="lblDaysaged" text="Days Aging"/>
+                        <t:template>
+                            <ObjectStatus id="txtDaysaged" class="sapUiSmallMarginCenter" text="{Daysaged}" inverted="false" state="Indication03" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colCheckno" tooltip="Check Number" filterProperty="Checknumber">
+                        <Label id="lblCheckno" text="Check Number"/>
+                        <t:template>
+                            <Text id="txtCheckno" text="{Checknumber}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colPayeeid" tooltip="Payee Id" filterProperty="Payeeid">
+                        <Label id="lblPayeeid" text="Payee Id" />
+                        <t:template>
+                            <Text id="txtpayeeid" text="{Payeeid}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colPayee" tooltip="Payee Name" width="15rem" filterProperty="Payeename">
+                        <Label id="lblpayee" text="Payee Name"/>
+                        <t:template>
+                            <Text id="txtpayee" text="{Payeename}" wrapping="true"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colclaimno" tooltip="Claim Number" filterProperty="Claimnumber">
+                        <Label id="lblclaimno" text="Claim Number"/>
+                        <t:template>
+                            <Text id="txtClaimno" text="{Claimnumber}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colprn" tooltip="BCBS Refund Check #" filterProperty="Prn">
+                        <Label id="lblprn" text="BCBS Refund Check #"/>
+                        <t:template>
+                            <Text id="txtPrn" text="{Prn}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colcheckamt" tooltip="Check Amount" hAlign="End" filterProperty="Checkamount" filterOperator="EQ">
+                        <Label id="lblCheckamt" text="Check Amount"/>
+                        <t:template>
+                            <Text id="txtAmount" text="{ path: 'Checkamount', type:'sap.ui.model.type.Float'}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colcmsclosedt" tooltip="CMS Close Date" filterProperty="Cmsclosedate" filterType="\{type: 'sap.ui.model.type.DateTime', formatOptions: \{pattern: 'MM/dd/yyyy',UTC: true\}, constraints: \{displayFormat: 'Date'\}\}">
+                        <Label id="lblcmsclosedt" text="CMS Close Date"/>
+                        <t:template>
+                            <Text id="txtCmsclosedt" text="{ path: 'Cmsclosedate', type : 'sap.ui.model.odata.type.DateTime', constraints : {displayFormat : 'Date'}, formatOptions: { pattern: 'MM/dd/yyyy', UTC: true }}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colassignedamt" tooltip="Assigned Amount" hAlign="End" filterProperty="Assignedamt" filterOperator="EQ">
+                        <Label id="lblassignedamt" text="Assigned Amount"/>
+                        <t:template>
+                            <Text id="txtAsgnamt" text="{ path: 'Assignedamt', type:'sap.ui.model.type.Float'}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colBalanceamt" tooltip="Remaining Balance" hAlign="End" filterProperty="Balanceamt" filterOperator="EQ" filterType="sap.ui.model.odata.type.String">
+                        <Label id="lblBalanceamt" text="Remaining Balance"/>
+                        <t:template>
+                            <ObjectStatus id="txtBalanceamt" class="sapUiSmallMarginCenter" text="{Balanceamt}" inverted="false" state="Indication03" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colStatus" tooltip="Status" filterProperty="Statusdesc">
+                        <Label id="lblStatus" text="Status"/>
+                        <t:template>
+                            <Text id="ipstatus" text="{Statusdesc}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colgroup" tooltip="Group" filterProperty="Groupdesc">
+                        <Label id="lblgroup" text="Group"/>
+                        <t:template>
+                            <Text id="txtGroup" text="{Groupdesc}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colStatusdate" tooltip="Status Change Date" filterProperty="Aedat" filterType="\{type: 'sap.ui.model.type.DateTime', formatOptions: \{pattern: 'MM/dd/yyyy',UTC: true\}, constraints: \{displayFormat: 'Date'\}\}">
+                        <Label id="lblStatusdate" text="Status Change Date"/>
+                        <t:template>
+                            <Text id="txtStatusdt" text="{ path: 'Aedat', type : 'sap.ui.model.odata.type.DateTime', constraints : {displayFormat : 'Date'}, formatOptions: { pattern: 'MM/dd/yyyy', UTC: true }}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colChangedby" tooltip="Changed By" filterProperty="Aenam">
+                        <Label id="lblChangedby" text="Changed By"/>
+                        <t:template>
+                            <Text id="txtChangedby" text="{Aenam}" />
+                        </t:template>
+                    </t:Column>
+                   
+                </t:columns>
+            </t:Table>
+        </semantic:content>
+    </semantic:SemanticPage >
+</mvc:View>
